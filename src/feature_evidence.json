@@ -1,0 +1,69 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-editable-content-module-for-the-website-e-g-a-typescript-file-under-frontend-src-data-that-contains-all-copy-and-data-that-a-non-developer-is-likely-to-want-to-update-hero-headline-subheadline-buttons-services-titles-descriptions-bullets-portfolio-items-about-text-stats-contact-email-address-and-footer-social-links",
+      "featureTitle": "Create a single editable content module for the website (e.g., a TypeScript file under frontend/src/data/) that contains all copy and data that a non-developer is likely to want to update: hero headline/subheadline/buttons, services (titles/descriptions/bullets), portfolio items, about text, stats, contact email address, and footer social links.",
+      "files": [
+        "frontend/src/components/SiteFooter.tsx",
+        "frontend/src/components/SiteHeader.tsx",
+        "frontend/src/components/portfolio/PortfolioItemDialog.tsx",
+        "frontend/src/components/sections/AboutSection.tsx",
+        "frontend/src/components/sections/ContactSection.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/sections/PortfolioSection.tsx",
+        "frontend/src/components/sections/ServicesSection.tsx",
+        "frontend/src/data/portfolioDemo.ts",
+        "frontend/src/data/siteContent.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-simple-in-app-how-to-edit-this-site-help-entry-point-e-g-a-footer-link-that-opens-a-dialog-or-section-with-clear-step-by-step-instructions-for-editing-the-site-content-in-code-what-file-to-open-what-fields-to-change-and-which-sections-they-affect",
+      "featureTitle": "Add a simple in-app \"How to edit this site\" help entry point (e.g., a footer link) that opens a dialog or section with clear, step-by-step instructions for editing the site content in code (what file to open, what fields to change, and which sections they affect).",
+      "files": [
+        "frontend/src/components/EditingHelpDialog.tsx",
+        "frontend/src/components/SiteFooter.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-repository-level-editing-guide-document-e-g-frontend-editing-md-or-readme-updates-that-explains-how-to-update-the-site-content-swap-images-under-frontend-public-assets-generated-and-redeploy-rebuild-the-frontend",
+      "featureTitle": "Add a repository-level editing guide document (e.g., frontend/EDITING.md or README updates) that explains how to update the site content, swap images under frontend/public/assets/generated, and redeploy/rebuild the frontend.",
+      "files": [
+        "frontend/EDITING.md"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

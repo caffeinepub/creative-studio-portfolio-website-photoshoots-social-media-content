@@ -1,2 +1,3 @@
-# creative-studio-portfolio-website-photoshoots-social-media-content
-Exported from Caffeine project: Creative Studio Portfolio Website (Photoshoots + Social Media Content)
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

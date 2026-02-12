@@ -1,0 +1,105 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Centralize editable site content and add editing guidance",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Centralize all editable marketing content into a single TypeScript content module and update all sections to read from it.",
+      "acceptanceCriteria": [
+        "All existing sections (Hero, Services, Portfolio, About, Contact, Header/Footer) read their displayed text/data from the centralized content module instead of hard-coded strings scattered across components.",
+        "Updating values in the content module changes the rendered website after a frontend rebuild without requiring edits across multiple component files.",
+        "No changes are made to files under frontend/src/components/ui or other immutable paths."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/siteContent.ts",
+          "operation": "create",
+          "description": "Create a single exported content object/module that contains: header/nav labels + CTA, hero headline/subheadline/buttons + badge text, services (titles/descriptions/bullets), portfolio items, about text, stats, contact email + contact section copy, and footer social links/labels. Keep it strongly typed (export types where helpful) so non-developers can safely edit values. (No component usage.)"
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Replace hard-coded hero copy (badge text, headline, subheadline, button labels) with values imported from frontend/src/data/siteContent.ts; keep existing scroll behavior and existing asset reference. Uses shadcn-ui Button already present; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Replace the in-component services array and section heading/subheading strings with values imported from frontend/src/data/siteContent.ts, while keeping the icon mapping local (e.g., map a content-provided icon key to lucide-react icons). Uses shadcn-ui Card components already present; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/data/portfolioDemo.ts",
+          "operation": "modify",
+          "description": "Stop exporting hard-coded demo portfolio items; keep/export only the PortfolioItem type (or re-export from siteContent) so PortfolioSection and PortfolioItemDialog can type-check while reading portfolio data from frontend/src/data/siteContent.ts."
+        },
+        {
+          "path": "frontend/src/components/sections/PortfolioSection.tsx",
+          "operation": "modify",
+          "description": "Import portfolio items (and any category label text) from frontend/src/data/siteContent.ts instead of frontend/src/data/portfolioDemo.ts; ensure the grid and badge labels render from centralized content. Uses shadcn-ui Card/Badge; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/portfolio/PortfolioItemDialog.tsx",
+          "operation": "modify",
+          "description": "Ensure category display strings (e.g., 'Photoshoot'/'Social Media') come from frontend/src/data/siteContent.ts (or a shared mapping exported there) rather than hard-coded ternaries; keep item title/description/image as-is from the selected item. Uses shadcn-ui Dialog/Badge; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Replace about heading and paragraph copy plus stat labels/values with values imported from frontend/src/data/siteContent.ts, keeping icon mapping local (content provides icon keys). (No shadcn-ui component changes.)"
+        },
+        {
+          "path": "frontend/src/components/sections/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Replace the hard-coded email (hello@creativestudio.com) and all contact section copy/button labels with values imported from frontend/src/data/siteContent.ts; preserve copy-to-clipboard behavior using the centralized email value. Uses shadcn-ui Button/Card; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Replace hard-coded nav link labels, logo/brand text, and header CTA label with values imported from frontend/src/data/siteContent.ts; preserve smooth-scroll behavior and current layout. Uses shadcn-ui Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Replace hard-coded footer brand blurb, quick link labels, contact email mailto, and social link URLs/labels with values imported from frontend/src/data/siteContent.ts. (REQ-8 will further extend footer wiring.) Uses existing styling; verify any shadcn-ui components used are per instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Add an in-app “How to edit this site” entry point that reveals step-by-step editing instructions in a themed dialog/section.",
+      "acceptanceCriteria": [
+        "There is a visible, discoverable link in the UI labeled in English (e.g., \"How to edit this site\") that reveals editing instructions without navigating away from the app.",
+        "The help content explicitly points to the centralized content module file created in REQ-7 and describes how to edit hero text, services, portfolio items, contact email, and social links.",
+        "The dialog/section is styled consistently with the existing theme and is usable on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EditingHelpDialog.tsx",
+          "operation": "create",
+          "description": "Create a reusable component that renders a trigger labeled \"How to edit this site\" and opens a dialog containing clear step-by-step instructions. The instructions must explicitly reference frontend/src/data/siteContent.ts and explain which fields affect Hero, Services, Portfolio items, Contact email, and Footer social links; include guidance that changes require a rebuild/redeploy of the frontend. Use shadcn-ui Dialog (and optionally Button/Accordion) for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SiteFooter.tsx",
+          "operation": "modify",
+          "description": "Wire the new in-app help entry point into the existing footer (e.g., add a \"How to edit this site\" link/button in Quick Links or bottom bar) and render the EditingHelpDialog so it opens without navigation. Ensure it remains responsive and consistent with current theme. If using shadcn-ui trigger/button styles, verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a repository editing guide markdown document describing content edits, image swapping, and frontend rebuild/redeploy steps.",
+      "acceptanceCriteria": [
+        "A markdown guide exists in the repo that lists the key editable files/paths (including the centralized content module from REQ-7 and frontend/public/assets/generated).",
+        "The guide includes clear instructions for changing the contact email (currently hello@creativestudio.com) and updating portfolio items.",
+        "The guide is written in English and does not reference unsupported deployment methods (no external hosting providers)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/EDITING.md",
+          "operation": "create",
+          "description": "Create an English editing guide that: (1) points editors to frontend/src/data/siteContent.ts as the single place to update copy/data, (2) explicitly explains how to change the contact email (currently hello@creativestudio.com) and how to update/add/remove portfolio items, (3) explains how to swap static images under frontend/public/assets/generated (including keeping filenames consistent if referenced in code), and (4) describes how to rebuild and redeploy the frontend using the repository’s supported workflow (no external hosting provider instructions)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "frontend/src/index.css": "Global styles with warm neutral color palette (coral/terracotta accents) using OKLCH color system for both light and dark modes, custom typography settings, and utility classes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom font families (Inter + Playfair Display), extended color tokens, varied border radii (0.5rem to 3xl), custom shadows, and fade-in animations.",
+  "frontend/src/data/portfolioDemo.ts": "Re-exports PortfolioItem type from siteContent for backward compatibility.",
+  "frontend/src/components/SiteHeader.tsx": "Fixed header component reading brand name, navigation labels, and CTA text from siteContent while maintaining scroll behavior.",
+  "frontend/src/components/SiteFooter.tsx": "Footer component reading brand info, links, contact email, and social links from siteContent, includes EditingHelpDialog trigger in Quick Links.",
+  "frontend/src/components/sections/HeroSection.tsx": "Hero section component reading headline, subheadline, badge text, and button labels from centralized siteContent module.",
+  "frontend/src/components/sections/ServicesSection.tsx": "Services section component displaying service cards with titles, descriptions, and features from siteContent, mapping icon keys to Lucide icons.",
+  "frontend/src/components/sections/PortfolioSection.tsx": "Portfolio grid section reading items and category labels from siteContent, displaying project cards with click-to-open dialog.",
+  "frontend/src/components/portfolio/PortfolioItemDialog.tsx": "Portfolio item detail dialog reading category labels from siteContent for consistent display.",
+  "frontend/src/components/sections/AboutSection.tsx": "About section component displaying paragraphs and statistics from siteContent with icon mapping.",
+  "frontend/src/components/sections/ContactSection.tsx": "Contact section reading email address and all copy from siteContent, preserving copy-to-clipboard functionality.",
+  "frontend/src/App.tsx": "Main application component composing header, five content sections (Hero, Services, Portfolio, About, Contact), and footer in a single-page layout.",
+  "frontend/index.html": "HTML entry point with updated title, meta description, and Google Fonts preconnect links for Inter and Playfair Display fonts.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for future React Query hooks when backend functionality is added.",
+  "frontend/src/data/siteContent.ts": "Centralized content module containing all editable website text, portfolio items, services, contact info, and social links organized by section with TypeScript interfaces.",
+  "frontend/src/components/EditingHelpDialog.tsx": "Interactive help dialog component with accordion sections explaining how to edit content, change email, manage portfolio, replace images, update social links, and rebuild/deploy.",
+  "frontend/EDITING.md": "Comprehensive markdown guide explaining how to edit content in siteContent.ts, change contact email, manage portfolio items, replace images, update social links, and rebuild/deploy the frontend."
+}

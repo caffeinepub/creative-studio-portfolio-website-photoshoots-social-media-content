@@ -1,0 +1,75 @@
+{
+  "kind": "build_request",
+  "title": "Add an editing guide and centralize site content for easy updates",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Create a single editable content module for the website (e.g., a TypeScript file under frontend/src/data/) that contains all copy and data that a non-developer is likely to want to update: hero headline/subheadline/buttons, services (titles/descriptions/bullets), portfolio items, about text, stats, contact email address, and footer social links.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "okay i love it now how do i edit this website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All existing sections (Hero, Services, Portfolio, About, Contact, Header/Footer) read their displayed text/data from the centralized content module instead of hard-coded strings scattered across components.",
+        "Updating values in the content module changes the rendered website after a frontend rebuild without requiring edits across multiple component files.",
+        "No changes are made to files under frontend/src/components/ui or other immutable paths."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Add a simple in-app \"How to edit this site\" help entry point (e.g., a footer link) that opens a dialog or section with clear, step-by-step instructions for editing the site content in code (what file to open, what fields to change, and which sections they affect).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "okay i love it now how do i edit this website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a visible, discoverable link in the UI labeled in English (e.g., \"How to edit this site\") that reveals editing instructions without navigating away from the app.",
+        "The help content explicitly points to the centralized content module file created in REQ-7 and describes how to edit hero text, services, portfolio items, contact email, and social links.",
+        "The dialog/section is styled consistently with the existing theme and is usable on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a repository-level editing guide document (e.g., frontend/EDITING.md or README updates) that explains how to update the site content, swap images under frontend/public/assets/generated, and redeploy/rebuild the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "okay i love it now how do i edit this website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A markdown guide exists in the repo that lists the key editable files/paths (including the centralized content module from REQ-7 and frontend/public/assets/generated).",
+        "The guide includes clear instructions for changing the contact email (currently hello@creativestudio.com) and updating portfolio items.",
+        "The guide is written in English and does not reference unsupported deployment methods (no external hosting providers)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain single-actor; all Motoko logic stays in backend/main.mo (no new backend services).",
+    "Do not edit any frontend immutable paths (including frontend/src/components/ui and the Internet Identity/actor hooks files listed as immutable).",
+    "Do not introduce external databases or third-party CMS integrations."
+  ],
+  "nonGoals": [
+    "Building a full admin CMS with authenticated content editing and persistence.",
+    "Adding new site sections or changing the overall navigation structure beyond adding a help/link entry point.",
+    "Introducing third-party authentication beyond Internet Identity."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

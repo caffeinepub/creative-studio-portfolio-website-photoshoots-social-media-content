@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Website to showcase a creative studio offering photoshoots and social media content.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-marketing-portfolio-website-that-showcases-the-creative-studio-clearly-communicating-that-the-studio-offers-photoshoots-and-social-media-content-creation",
+      "title": "Create a responsive marketing/portfolio website that showcases the creative studio, clearly communicating that the studio offers photoshoots and social media content creation.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-coherent-visual-theme-colors-typography-spacing-and-component-styling-appropriate-for-a-modern-creative-studio-and-apply-it-consistently-across-all-pages-sections-avoid-default-template-look-do-not-use-blue-purple-as-the-primary-palette-unless-needed-for-accessibility",
+      "title": "Implement a coherent visual theme (colors, typography, spacing, and component styling) appropriate for a modern creative studio and apply it consistently across all pages/sections (avoid default template look; do not use blue/purple as the primary palette unless needed for accessibility).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-core-site-sections-pages-with-clear-navigation-home-hero-services-photoshoots-social-media-content-portfolio-gallery-about-studio-blurb-and-contact-inquiry-cta",
+      "title": "Add core site sections/pages with clear navigation: Home/Hero, Services (Photoshoots, Social Media Content), Portfolio/Gallery, About (studio blurb), and Contact (inquiry CTA).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-portfolio-gallery-section-that-displays-a-grid-of-project-thumbnails-with-basic-details-title-category-and-supports-opening-an-item-to-view-a-larger-image-and-short-description-static-content-is-fine",
+      "title": "Create a Portfolio/Gallery section that displays a grid of project thumbnails with basic details (title + category), and supports opening an item to view a larger image and short description (static content is fine).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-with-a-simple-inquiry-call-to-action-that-works-without-external-email-sms-integrations-e-g-a-mailto-link-and-or-copy-to-clipboard-email-address",
+      "title": "Add a Contact section with a simple inquiry call-to-action that works without external email/SMS integrations (e.g., a mailto link and/or copy-to-clipboard email address).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-generated-static-images-into-the-app-under-frontend-public-assets-generated-and-use-them-in-the-ui-hero-branding-without-routing-images-through-the-backend",
+      "title": "Add the generated static images into the app under frontend/public/assets/generated and use them in the UI (hero/branding) without routing images through the backend.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-single-editable-content-module-for-the-website-e-g-a-typescript-file-under-frontend-src-data-that-contains-all-copy-and-data-that-a-non-developer-is-likely-to-want-to-update-hero-headline-subheadline-buttons-services-titles-descriptions-bullets-portfolio-items-about-text-stats-contact-email-address-and-footer-social-links",
+      "title": "Create a single editable content module for the website (e.g., a TypeScript file under frontend/src/data/) that contains all copy and data that a non-developer is likely to want to update: hero headline/subheadline/buttons, services (titles/descriptions/bullets), portfolio items, about text, stats, contact email address, and footer social links.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-in-app-how-to-edit-this-site-help-entry-point-e-g-a-footer-link-that-opens-a-dialog-or-section-with-clear-step-by-step-instructions-for-editing-the-site-content-in-code-what-file-to-open-what-fields-to-change-and-which-sections-they-affect",
+      "title": "Add a simple in-app \"How to edit this site\" help entry point (e.g., a footer link) that opens a dialog or section with clear, step-by-step instructions for editing the site content in code (what file to open, what fields to change, and which sections they affect).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-repository-level-editing-guide-document-e-g-frontend-editing-md-or-readme-updates-that-explains-how-to-update-the-site-content-swap-images-under-frontend-public-assets-generated-and-redeploy-rebuild-the-frontend",
+      "title": "Add a repository-level editing guide document (e.g., frontend/EDITING.md or README updates) that explains how to update the site content, swap images under frontend/public/assets/generated, and redeploy/rebuild the frontend.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a marketing/portfolio website to display the creative studio and its services (photoshoots, social media content).",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Creative Studio Portfolio Website (Photoshoots + Social Media Content)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
